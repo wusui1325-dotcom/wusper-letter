@@ -1,0 +1,22 @@
+name = "wusper-letter"
+main = "src/index.js"
+compatibility_date = "2025-03-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/ws/*"]
+
+[durable_objects]
+bindings = [
+  { name = "GAME_ROOM", class_name = "GameRoom" },
+  { name = "ROOM_DIRECTORY", class_name = "RoomDirectory" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameRoom", "RoomDirectory"]
+
+[[routes]]
+pattern = "letter.wusper.com"
+custom_domain = true
