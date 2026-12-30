@@ -29,7 +29,7 @@ function sanitizeName(name) {
     .replace(/[\u0000-\u001F\u007F]/g, '')
     .trim()
     .slice(0, 18);
-  return cleaned || 'Scholar';
+  return cleaned || '書齋旅人';
 }
 
 export class GameRoom extends DurableObject {
@@ -212,7 +212,7 @@ export class GameRoom extends DurableObject {
 
     if (data.type === 'join') {
       if (this.players.size >= MAX_PLAYERS && !this.players.has(playerId)) {
-        ws.send(JSON.stringify({ type: 'error', message: 'This room is full (8 players max).' }));
+        ws.send(JSON.stringify({ type: 'error', message: '房間人數已滿（上限 8 人）。' }));
         ws.close(1008, 'Room full');
         return;
       }

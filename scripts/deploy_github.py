@@ -119,7 +119,7 @@ def push_all_files(owner: str, pat: str):
         f'{base_url}/git/commits',
         headers=h,
         json={
-            'message': 'Initial release: Wusper Letter 64x64 English Word Sprint with real-time multiplayer',
+            'message': os.environ.get('COMMIT_MSG', 'Update Wusper Letter'),
             'tree': tree_sha,
             'parents': [parent_sha],
         },

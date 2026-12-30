@@ -68,7 +68,7 @@ export class MultiplayerClient {
 
     this.ws.addEventListener('error', () => {
       if (this.handlers.onError) {
-        this.handlers.onError('Connection interrupted.');
+        this.handlers.onError('連線已中斷。');
       }
     });
   }

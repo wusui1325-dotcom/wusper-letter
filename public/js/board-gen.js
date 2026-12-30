@@ -1,4 +1,4 @@
-import { SEED_WORDS } from './seed-words.js';
+import { SEED_WORDS } from './seed-words.js?v=20261230.2';
 
 export const GRID_SIZE = 64;
 export const MIN_WORD_LEN = 3;

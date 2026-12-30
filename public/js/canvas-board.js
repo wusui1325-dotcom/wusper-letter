@@ -1,5 +1,5 @@
-import { GRID_SIZE, MAX_WORD_LEN } from './board-gen.js';
-import { sound } from './sound.js';
+import { GRID_SIZE, MAX_WORD_LEN } from './board-gen.js?v=20261230.2';
+import { sound } from './sound.js?v=20261230.2';
 
 const BASE_CELL = 46; // Logical pixels per cell at zoom = 1.0
 const RULER_SIZE = 24;
@@ -69,7 +69,7 @@ export class CanvasBoard {
     // Paper texture pattern (optional loaded image)
     this.paperImg = null;
     const img = new Image();
-    img.src = '/assets/desk-texture.webp';
+    img.src = '/assets/desk-texture.webp?v=20261230.2';
     img.onload = () => {
       this.paperImg = img;
     };

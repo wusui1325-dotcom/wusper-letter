@@ -1,38 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Wusper Letter — 64×64 English Word Sprint</title>
-  <meta name="description" content="Find as many English words as possible in 60 seconds across a 64×64 letterpress matrix. Swipe horizontally, vertically, or diagonally in Solo or Real-Time Multiplayer." />
-  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <title>Wusper Letter — 64×64 英文尋詞限時競速</title>
+  <meta name="description" content="在 64×64 活版大寫英文字母盤面中，於 60 秒內透過滑動橫、豎、斜線找出盡可能多的英文詞彙，支援單人挑戰與即時多人對戰。" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261230.2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=20261230.2" />
 </head>
 <body>
-  <!-- Global Toast Container -->
+  <!-- 全域提示訊息 -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <!-- VIEW 1: HOME / ATELIER -->
+  <!-- 畫面一：主廳 -->
   <div id="view-home" class="view active">
     <header class="masthead">
       <div class="masthead-inner">
         <div class="brand-lockup">
-          <img src="/assets/emblem-logo.webp" alt="Wusper Letter Emblem" class="brand-emblem" />
+          <img src="/assets/emblem-logo.webp?v=20261230.2" alt="Wusper Letter 徽章" class="brand-emblem" />
           <div>
             <div class="brand-title">WUSPER LETTER</div>
-            <div class="brand-sub">64 × 64 LEXICAL SPRINT · EST. 2026</div>
+            <div class="brand-sub">64 × 64 英文尋詞競速 · 活版書齋</div>
           </div>
         </div>
 
         <div class="masthead-controls">
           <div class="profile-inline">
-            <img id="home-avatar-preview" src="/assets/avatar-owl.webp" alt="Player Emblem" class="avatar-sm" />
-            <input id="player-name-input" type="text" maxlength="18" placeholder="Your Scholar Name" aria-label="Player Name" />
+            <img id="home-avatar-preview" src="/assets/avatar-owl.webp?v=20261230.2" alt="玩家徽章" class="avatar-sm" />
+            <input id="player-name-input" type="text" maxlength="18" placeholder="輸入你的暱稱" aria-label="玩家暱稱" />
           </div>
-          <button id="btn-sound-home" class="btn-icon" title="Toggle Sound" aria-label="Toggle Sound">
+          <button id="btn-sound-home" class="btn-icon" title="切換音效" aria-label="切換音效">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -44,37 +44,37 @@
     </header>
 
     <main class="home-main">
-      <!-- Hero Editorial Showcase -->
+      <!-- 主視覺卡片 -->
       <section class="hero-card">
         <div class="hero-media">
-          <img src="/assets/hero-banner.webp" alt="Antique letterpress type tray with brass uppercase letters" />
-          <div class="hero-caption">EDITION LXIV · 4,096 PRINTED TILES</div>
+          <img src="/assets/hero-banner.webp?v=20261230.2" alt="復古木質活版印刷字母盤與放大鏡" />
+          <div class="hero-caption">第 LXIV 版 · 4,096 枚大寫鉛字格</div>
         </div>
         <div class="hero-copy">
-          <div class="eyebrow">SIXTY-SECOND LEXICAL CHALLENGE</div>
-          <h1>Sweep the 64×64 Matrix.<br />Claim Every Word in Ink.</h1>
+          <div class="eyebrow">六十秒極限英文尋詞挑戰</div>
+          <h1>縱橫 64×64 字母盤面，<br />以墨跡圈出最多詞彙。</h1>
           <p class="hero-desc">
-            Four thousand ninety-six uppercase letters set on archival rag paper. Swipe across any straight horizontal, vertical, or diagonal line, release to validate against 165,000+ English words, and race the clock alone or against live opponents.
+            在 4,096 格大寫英文字母之中，於 60 秒內滑動選取任意直線的橫、豎、斜方向（含正反 8 向），鬆手立即以超過 165,000 詞的標準英文詞典結算得分。支援單人衝刺與即時多人同盤對決。
           </p>
 
           <div class="avatar-selector-block">
-            <div class="selector-label">CHOOSE YOUR EX-LIBRIS EMBLEM</div>
+            <div class="selector-label">選擇你的藏書票徽章</div>
             <div class="avatar-grid" id="avatar-picker">
-              <button class="avatar-option selected" data-avatar="owl" title="Scholar Owl">
-                <img src="/assets/avatar-owl.webp" alt="Scholar Owl" />
-                <span>Owl</span>
+              <button class="avatar-option selected" data-avatar="owl" title="學者貓頭鷹">
+                <img src="/assets/avatar-owl.webp?v=20261230.2" alt="學者貓頭鷹" />
+                <span>貓頭鷹</span>
               </button>
-              <button class="avatar-option" data-avatar="quill" title="Quill & Inkwell">
-                <img src="/assets/avatar-quill.webp" alt="Quill and Inkwell" />
-                <span>Quill</span>
+              <button class="avatar-option" data-avatar="quill" title="羽毛筆與墨水瓶">
+                <img src="/assets/avatar-quill.webp?v=20261230.2" alt="羽毛筆與墨水瓶" />
+                <span>羽毛筆</span>
               </button>
-              <button class="avatar-option" data-avatar="watch" title="Pocket Watch">
-                <img src="/assets/avatar-watch.webp" alt="Pocket Watch" />
-                <span>Chrono</span>
+              <button class="avatar-option" data-avatar="watch" title="古董懷錶">
+                <img src="/assets/avatar-watch.webp?v=20261230.2" alt="古董懷錶" />
+                <span>懷錶</span>
               </button>
-              <button class="avatar-option" data-avatar="loupe" title="Printer Loupe">
-                <img src="/assets/avatar-loupe.webp" alt="Printer Loupe" />
-                <span>Loupe</span>
+              <button class="avatar-option" data-avatar="loupe" title="活版放大鏡">
+                <img src="/assets/avatar-loupe.webp?v=20261230.2" alt="活版放大鏡" />
+                <span>放大鏡</span>
               </button>
             </div>
           </div>
@@ -82,186 +82,186 @@
           <div class="spec-strip">
             <div class="spec-item">
               <span class="spec-val">64 × 64</span>
-              <span class="spec-key">GRID MATRIX</span>
+              <span class="spec-key">字母盤面</span>
             </div>
             <div class="spec-item">
-              <span class="spec-val">60 SEC</span>
-              <span class="spec-key">SPRINT CLOCK</span>
+              <span class="spec-val">60 秒</span>
+              <span class="spec-key">限時衝刺</span>
             </div>
             <div class="spec-item">
-              <span class="spec-val">8-WAY</span>
-              <span class="spec-key">H · V · DIAGONAL</span>
+              <span class="spec-val">橫豎斜 8 向</span>
+              <span class="spec-key">滑動鬆手結算</span>
             </div>
             <div class="spec-item">
-              <span class="spec-val" id="dict-status-val">LOADING</span>
-              <span class="spec-key">DICTIONARY</span>
+              <span class="spec-val" id="dict-status-val">載入中</span>
+              <span class="spec-key">英文詞庫</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Mode Selection Cards -->
+      <!-- 模式選擇 -->
       <section class="mode-grid">
-        <!-- Solo Mode -->
+        <!-- 單人模式 -->
         <article class="mode-card">
           <div class="mode-art">
-            <img src="/assets/mode-solo.webp" alt="Solo 60-second sprint illustration" />
+            <img src="/assets/mode-solo.webp?v=20261230.2" alt="單人 60 秒衝刺插畫" />
           </div>
           <div class="mode-body">
-            <div class="mode-kicker">SINGLE PLAYER</div>
-            <h2>Solo 60s Sprint</h2>
+            <div class="mode-kicker">單人挑戰</div>
+            <h2>單人 60 秒衝刺</h2>
             <p>
-              Explore a freshly seeded 64×64 board at your own pace before the bell rings. Chain consecutive words for streak multipliers and earn +25% bonus points on diagonal lines.
+              在全新生成的 64×64 字母盤面中獨自競速。連續尋詞可觸發最高 +50% 連擊加成，斜線選詞更可額外獲得 +25% 分數獎勵。
             </p>
             <div class="best-badge">
-              <span>PERSONAL BEST</span>
-              <strong id="solo-best-score">0 PTS</strong>
+              <span>個人最高紀錄</span>
+              <strong id="solo-best-score">0 分</strong>
             </div>
             <div class="mode-actions">
-              <button id="btn-start-solo" class="btn btn-primary btn-full">Begin 60-Second Sprint</button>
+              <button id="btn-start-solo" class="btn btn-primary btn-full">開始 60 秒衝刺</button>
             </div>
           </div>
         </article>
 
-        <!-- Multiplayer Mode -->
+        <!-- 多人模式 -->
         <article class="mode-card">
           <div class="mode-art">
-            <img src="/assets/mode-multi.webp" alt="Multiplayer salon illustration" />
+            <img src="/assets/mode-multi.webp?v=20261230.2" alt="多人即時對戰插畫" />
           </div>
           <div class="mode-body">
-            <div class="mode-kicker">REAL-TIME MULTIPLAYER · UP TO 8 PLAYERS</div>
-            <h2>Multiplayer Salon</h2>
+            <div class="mode-kicker">即時多人連線 · 最多 8 人</div>
+            <h2>多人對戰沙龍</h2>
             <p>
-              Compete simultaneously on the exact same 64×64 board via live WebSocket rooms. Choose <strong>Territory Race</strong> to claim spans exclusively in your ink, or <strong>Parallel Sprint</strong> for pure speed.
+              所有玩家同步進入同一張 64×64 盤面。可選擇<strong>搶詞爭奪</strong>（先找到者以專屬墨色鎖定該區段），或<strong>同盤競速</strong>（各自獨立計分比拼手速）。
             </p>
 
             <div class="multi-controls">
               <div class="create-row">
-                <select id="create-rule-mode" aria-label="Multiplayer Rule Mode">
-                  <option value="territory">Territory Race (Exclusive Claims)</option>
-                  <option value="sprint">Parallel Sprint (Shared Board)</option>
+                <select id="create-rule-mode" aria-label="多人對戰規則">
+                  <option value="territory">搶詞爭奪（先選先佔）</option>
+                  <option value="sprint">同盤競速（獨立計分）</option>
                 </select>
-                <select id="create-visibility" aria-label="Room Visibility">
-                  <option value="public">Public Room</option>
-                  <option value="private">Private Code</option>
+                <select id="create-visibility" aria-label="房間公開設定">
+                  <option value="public">公開房間</option>
+                  <option value="private">私人房號</option>
                 </select>
               </div>
-              <button id="btn-create-room" class="btn btn-primary btn-full">Open New Salon Room</button>
+              <button id="btn-create-room" class="btn btn-primary btn-full">建立多人房間</button>
 
-              <div class="divider-label"><span>OR JOIN BY CODE</span></div>
+              <div class="divider-label"><span>或輸入房號加入</span></div>
               <div class="join-row">
-                <input id="join-code-input" type="text" maxlength="8" placeholder="ROOM CODE (E.G. K7M4P2)" aria-label="Room Code" />
-                <button id="btn-join-room" class="btn btn-secondary">Join</button>
+                <input id="join-code-input" type="text" maxlength="8" placeholder="輸入 6 碼房號（例如 K7M4P2）" aria-label="房間代碼" />
+                <button id="btn-join-room" class="btn btn-secondary">加入</button>
               </div>
             </div>
           </div>
         </article>
       </section>
 
-      <!-- Live Public Rooms Directory -->
+      <!-- 公開房間列表 -->
       <section class="rooms-panel">
         <div class="rooms-header">
           <div>
-            <div class="eyebrow">OPEN TABLES</div>
-            <h3>Live Public Salons</h3>
+            <div class="eyebrow">開放對局</div>
+            <h3>即時公開房間</h3>
           </div>
-          <button id="btn-refresh-rooms" class="btn btn-ghost">Refresh List</button>
+          <button id="btn-refresh-rooms" class="btn btn-ghost">重新整理</button>
         </div>
         <div id="public-rooms-list" class="rooms-list">
-          <div class="rooms-empty">Checking open salons...</div>
+          <div class="rooms-empty">正在查詢公開房間...</div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div>Wusper Letter · Open Source under MIT License · Built on Cloudflare Workers &amp; Durable Objects</div>
-      <div><a href="https://github.com/wusui1325-dotcom/wusper-letter" target="_blank" rel="noopener">GitHub Repository</a></div>
+      <div>Wusper Letter · MIT 開源專案 · 建置於 Cloudflare Workers 與 Durable Objects</div>
+      <div><a href="https://github.com/wusui1325-dotcom/wusper-letter" target="_blank" rel="noopener">GitHub 開源倉庫</a></div>
     </footer>
   </div>
 
-  <!-- VIEW 2: MULTIPLAYER LOBBY -->
+  <!-- 畫面二：多人等候室 -->
   <div id="view-lobby" class="view">
     <header class="masthead">
       <div class="masthead-inner">
         <div class="brand-lockup">
-          <img src="/assets/emblem-logo.webp" alt="Wusper Letter Emblem" class="brand-emblem" />
+          <img src="/assets/emblem-logo.webp?v=20261230.2" alt="Wusper Letter 徽章" class="brand-emblem" />
           <div>
-            <div class="brand-title">MULTIPLAYER SALON</div>
-            <div class="brand-sub">ROOM <span id="lobby-code-badge">------</span></div>
+            <div class="brand-title">多人對戰沙龍</div>
+            <div class="brand-sub">房號 <span id="lobby-code-badge">------</span></div>
           </div>
         </div>
         <div class="masthead-controls">
-          <button id="btn-copy-invite" class="btn btn-secondary">Copy Invite Link</button>
-          <button id="btn-leave-lobby" class="btn btn-ghost">Leave Salon</button>
+          <button id="btn-copy-invite" class="btn btn-secondary">複製邀請連結</button>
+          <button id="btn-leave-lobby" class="btn btn-ghost">離開房間</button>
         </div>
       </div>
     </header>
 
     <main class="lobby-main">
       <div class="lobby-grid">
-        <!-- Left: Players & Settings -->
+        <!-- 左側：房號、設定與玩家名單 -->
         <section class="lobby-card">
           <div class="lobby-code-banner">
             <div>
-              <div class="eyebrow">SALON INVITATION CODE</div>
+              <div class="eyebrow">房間邀請碼</div>
               <div id="lobby-code-large" class="code-display">------</div>
             </div>
             <div class="lobby-meta-tags">
-              <span id="lobby-rule-tag" class="meta-tag">TERRITORY RACE</span>
-              <span id="lobby-vis-tag" class="meta-tag">PUBLIC</span>
+              <span id="lobby-rule-tag" class="meta-tag">搶詞爭奪</span>
+              <span id="lobby-vis-tag" class="meta-tag">公開房間</span>
             </div>
           </div>
 
           <div id="host-settings-panel" class="host-settings hidden">
-            <div class="selector-label">HOST TABLE SETTINGS</div>
+            <div class="selector-label">房主對局設定</div>
             <div class="settings-row">
               <label>
-                <span>Rule Mode</span>
+                <span>對戰模式</span>
                 <select id="lobby-rule-select">
-                  <option value="territory">Territory Race (Exclusive Claims)</option>
-                  <option value="sprint">Parallel Sprint (Independent Claims)</option>
+                  <option value="territory">搶詞爭奪（先選先佔）</option>
+                  <option value="sprint">同盤競速（獨立計分）</option>
                 </select>
               </label>
               <label>
-                <span>Visibility</span>
+                <span>可見權限</span>
                 <select id="lobby-vis-select">
-                  <option value="public">Public Salon</option>
-                  <option value="private">Private (Code Only)</option>
+                  <option value="public">公開房間</option>
+                  <option value="private">私人房間（僅憑房號）</option>
                 </select>
               </label>
             </div>
           </div>
 
           <div class="roster-header">
-            <h3>Seated Scholars (<span id="lobby-player-count">0</span>/8)</h3>
+            <h3>已入座玩家（<span id="lobby-player-count">0</span>/8）</h3>
           </div>
           <div id="lobby-roster" class="roster-list"></div>
 
           <div class="lobby-actions">
-            <button id="btn-toggle-ready" class="btn btn-secondary">Mark Ready</button>
-            <button id="btn-host-start" class="btn btn-primary hidden">Start 60s Match</button>
+            <button id="btn-toggle-ready" class="btn btn-secondary">準備就緒</button>
+            <button id="btn-host-start" class="btn btn-primary hidden">開始 60 秒對戰</button>
           </div>
         </section>
 
-        <!-- Right: Lobby Chat & Rules -->
+        <!-- 右側：規則與房間聊天 -->
         <aside class="lobby-side">
           <section class="lobby-card">
-            <div class="eyebrow">TABLE RULES</div>
+            <div class="eyebrow">對局規則</div>
             <ul class="rules-list">
-              <li>Shared deterministic <strong>64×64</strong> uppercase letter grid.</li>
-              <li><strong>60 seconds</strong> synchronized on the server clock.</li>
-              <li>Swipe across straight <strong>horizontal, vertical, or diagonal</strong> lines (3–14 letters) and release to settle.</li>
-              <li>Diagonal words earn a <strong>+25%</strong> bonus; rapid chains earn up to <strong>+50%</strong> streak bonus.</li>
-              <li>Watch opponents explore sectors in real time on the <strong>64×64 Mini-Map</strong>.</li>
+              <li>全場共享同一張決定性生成的 <strong>64×64</strong> 大寫英文字母盤面。</li>
+              <li>由伺服器同步計時 <strong>60 秒</strong>，時間到立即結算。</li>
+              <li>滑動選取直線的<strong>橫、豎、斜</strong>方向（3 至 14 個字母），鬆手立即驗證。</li>
+              <li>斜線英文詞享 <strong>+25%</strong> 分數加成；快速連擊最高享 <strong>+50%</strong> 加成。</li>
+              <li>可於右下角 <strong>64×64 小地圖</strong>即時觀看對手所在區域並點擊快速跳轉。</li>
             </ul>
           </section>
 
           <section class="lobby-card chat-card">
-            <div class="eyebrow">SALON NOTES</div>
+            <div class="eyebrow">房間訊息</div>
             <div id="lobby-chat-log" class="chat-log"></div>
             <form id="lobby-chat-form" class="chat-form">
-              <input id="lobby-chat-input" type="text" maxlength="120" placeholder="Send a note to the table..." autocomplete="off" />
-              <button type="submit" class="btn btn-secondary">Send</button>
+              <input id="lobby-chat-input" type="text" maxlength="120" placeholder="傳送訊息給房間內玩家..." autocomplete="off" />
+              <button type="submit" class="btn btn-secondary">傳送</button>
             </form>
           </section>
         </aside>
@@ -269,14 +269,14 @@
     </main>
   </div>
 
-  <!-- VIEW 3: 64x64 GAME ARENA -->
+  <!-- 畫面三：64x64 遊戲對戰區 -->
   <div id="view-game" class="view">
     <header class="game-hud">
       <div class="hud-left">
-        <img src="/assets/emblem-logo.webp" alt="Wusper Letter" class="hud-emblem" />
+        <img src="/assets/emblem-logo.webp?v=20261230.2" alt="Wusper Letter" class="hud-emblem" />
         <div class="hud-mode-info">
-          <span id="hud-mode-label" class="hud-kicker">SOLO SPRINT</span>
-          <span id="hud-room-sub" class="hud-sub">64 × 64 MATRIX</span>
+          <span id="hud-mode-label" class="hud-kicker">單人衝刺</span>
+          <span id="hud-room-sub" class="hud-sub">64 × 64 字母盤面</span>
         </div>
       </div>
 
@@ -291,21 +291,21 @@
 
       <div class="hud-right">
         <div class="hud-stat">
-          <span class="hud-stat-label">SCORE</span>
+          <span class="hud-stat-label">得分</span>
           <strong id="hud-score">0</strong>
         </div>
         <div class="hud-stat">
-          <span class="hud-stat-label">WORDS</span>
+          <span class="hud-stat-label">詞數</span>
           <strong id="hud-words">0</strong>
         </div>
-        <button id="btn-sound-game" class="btn-icon" title="Toggle Sound" aria-label="Toggle Sound">
+        <button id="btn-sound-game" class="btn-icon" title="切換音效" aria-label="切換音效">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
         </button>
-        <button id="btn-exit-game" class="btn btn-ghost btn-sm">Exit</button>
+        <button id="btn-exit-game" class="btn btn-ghost btn-sm">離開</button>
       </div>
     </header>
 
@@ -313,108 +313,106 @@
       <div class="board-stage">
         <canvas id="game-canvas"></canvas>
 
-        <!-- Live Swipe Selection Preview Pill -->
+        <!-- 滑動選詞即時預覽 -->
         <div id="selection-pill" class="selection-pill hidden">
           <span id="selection-word" class="sel-word"></span>
           <span id="selection-meta" class="sel-meta"></span>
         </div>
 
-        <!-- Bottom-Left Navigation Toolbar -->
+        <!-- 左下操作工具列 -->
         <div class="board-toolbar">
           <div class="tool-group">
-            <button id="tool-select" class="tool-btn active" title="Swipe to select words">Swipe</button>
-            <button id="tool-pan" class="tool-btn" title="Drag to pan the 64x64 board">Pan</button>
+            <button id="tool-select" class="tool-btn active" title="滑動選取英文字母">選詞</button>
+            <button id="tool-pan" class="tool-btn" title="拖曳平移 64x64 盤面">平移</button>
           </div>
           <div class="tool-group">
-            <button id="tool-zoom-out" class="tool-btn" title="Zoom Out">-</button>
-            <button id="tool-center" class="tool-btn" title="Re-center 64x64 Board">Center</button>
-            <button id="tool-zoom-in" class="tool-btn" title="Zoom In">+</button>
+            <button id="tool-zoom-out" class="tool-btn" title="縮小">-</button>
+            <button id="tool-center" class="tool-btn" title="回到盤面中央">置中</button>
+            <button id="tool-zoom-in" class="tool-btn" title="放大">+</button>
           </div>
-          <div class="tool-hint">Drag to swipe · Right-drag / Space / WASD to pan · Scroll to zoom</div>
+          <div class="tool-hint">左鍵滑動選詞 · 右鍵／空白鍵／WASD 平移 · 滾輪縮放</div>
         </div>
 
-        <!-- Bottom-Right 64x64 Mini-Map -->
+        <!-- 右下 64x64 小地圖 -->
         <div class="minimap-shell">
-          <div class="minimap-label">64×64 MAP</div>
+          <div class="minimap-label">64×64 全景圖</div>
           <canvas id="minimap-canvas" width="148" height="148"></canvas>
         </div>
 
-        <!-- 3-2-1 Countdown Overlay -->
+        <!-- 3-2-1 同步倒數遮罩 -->
         <div id="countdown-overlay" class="countdown-overlay hidden">
           <div class="countdown-card">
-            <div class="eyebrow">SYNCHRONIZING 64×64 MATRIX</div>
+            <div class="eyebrow">正在同步 64×64 字母盤面</div>
             <div id="countdown-digit" class="countdown-digit">3</div>
-            <div class="countdown-note">Prepare to swipe horizontally, vertically, or diagonally</div>
+            <div class="countdown-note">準備好滑動橫、豎、斜方向找出英文詞彙</div>
           </div>
         </div>
       </div>
 
-      <!-- Right Ledger Sidebar -->
+      <!-- 右側戰報與排行榜 -->
       <aside class="arena-sidebar">
-        <!-- Multiplayer Standings (hidden in Solo) -->
         <div id="sidebar-standings-wrap" class="sidebar-section hidden">
-          <div class="sidebar-title">LIVE STANDINGS</div>
+          <div class="sidebar-title">即時排行榜</div>
           <div id="live-standings" class="standings-list"></div>
         </div>
 
-        <!-- Found Words / Live Feed -->
         <div class="sidebar-section sidebar-grow">
-          <div class="sidebar-title" id="sidebar-ledger-title">CLAIMED WORDS</div>
+          <div class="sidebar-title" id="sidebar-ledger-title">已找到詞彙</div>
           <div id="word-ledger" class="word-ledger"></div>
         </div>
       </aside>
     </div>
   </div>
 
-  <!-- MODAL: RESULTS & PODIUM -->
+  <!-- 結算與頒獎彈窗 -->
   <div id="modal-results" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card results-card">
       <div class="results-header">
-        <img src="/assets/trophy-victory.webp" alt="Victory Medallion" class="results-medallion" />
+        <img src="/assets/trophy-victory.webp?v=20261230.2" alt="黃銅月桂獎章" class="results-medallion" />
         <div>
-          <div class="eyebrow" id="results-kicker">ROUND CONCLUDED</div>
-          <h2 id="results-headline">Time Expired</h2>
+          <div class="eyebrow" id="results-kicker">對局結束</div>
+          <h2 id="results-headline">時間到</h2>
           <p id="results-subtitle" class="results-sub"></p>
         </div>
       </div>
 
       <div class="results-stats-row">
         <div class="r-stat">
-          <span class="r-label">FINAL SCORE</span>
+          <span class="r-label">最終得分</span>
           <strong id="res-score">0</strong>
         </div>
         <div class="r-stat">
-          <span class="r-label">WORDS FOUND</span>
+          <span class="r-label">找到詞數</span>
           <strong id="res-words">0</strong>
         </div>
         <div class="r-stat">
-          <span class="r-label">LONGEST WORD</span>
+          <span class="r-label">最長單字</span>
           <strong id="res-longest">—</strong>
         </div>
         <div class="r-stat">
-          <span class="r-label">DIAGONALS</span>
+          <span class="r-label">斜線詞數</span>
           <strong id="res-diagonals">0</strong>
         </div>
       </div>
 
       <div id="results-podium-wrap" class="results-podium-wrap hidden">
-        <div class="selector-label">FINAL SALON STANDINGS</div>
+        <div class="selector-label">最終排名</div>
         <div id="results-podium" class="podium-list"></div>
       </div>
 
       <div class="results-words-wrap">
-        <div class="selector-label">YOUR CLAIMED LEXICON</div>
+        <div class="selector-label">本局找到的詞彙</div>
         <div id="results-word-chips" class="word-chips"></div>
       </div>
 
       <div class="results-actions">
-        <button id="btn-play-again" class="btn btn-primary">Play New 64×64 Board</button>
-        <button id="btn-back-lobby" class="btn btn-secondary hidden">Return to Salon Lobby</button>
-        <button id="btn-back-home" class="btn btn-ghost">Return to Atelier</button>
+        <button id="btn-play-again" class="btn btn-primary">再開一盤 64×64</button>
+        <button id="btn-back-lobby" class="btn btn-secondary hidden">返回房間大廳</button>
+        <button id="btn-back-home" class="btn btn-ghost">返回主廳</button>
       </div>
     </div>
   </div>
 
-  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/app.js?v=20261230.2"></script>
 </body>
 </html>

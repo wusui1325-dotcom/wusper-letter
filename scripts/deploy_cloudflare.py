@@ -160,6 +160,30 @@ def bind_custom_domain(account_id: str, token: str):
     print(f'      Custom domain active: https://{HOSTNAME}')
 
 
+
+
+def purge_cache(token: str):
+    print('[4/4] Purging Cloudflare cache for wusper.com...')
+    zr = requests.get(
+        f'https://api.cloudflare.com/client/v4/zones?name={ZONE_NAME}',
+        headers=get_headers(token),
+        timeout=15,
+    ).json()
+    zones = zr.get('result') or []
+    if not zones:
+        raise RuntimeError(f'Zone {ZONE_NAME} not found')
+    zone_id = zones[0]['id']
+    pr = requests.post(
+        f'https://api.cloudflare.com/client/v4/zones/{zone_id}/purge_cache',
+        headers=get_headers(token, {'Content-Type': 'application/json'}),
+        json={'purge_everything': True},
+        timeout=20,
+    )
+    pdata = pr.json()
+    if not pdata.get('success'):
+        raise RuntimeError(f'Cache purge failed ({pr.status_code}): {pdata}')
+    print('      Cloudflare edge cache purged successfully!')
+
 def main():
     token = os.environ.get('CLOUDFLARE_API_TOKEN', '').strip()
     account_id = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip()
@@ -170,6 +194,7 @@ def main():
     jwt = upload_assets(account_id, token)
     deploy_worker(account_id, token, jwt)
     bind_custom_domain(account_id, token)
+    purge_cache(token)
     print('Deployment complete!')
 
 

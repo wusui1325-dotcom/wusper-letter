@@ -17,8 +17,8 @@
   --sage: #3E6B48;
   --slate: #2E5266;
 
-  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", "Noto Serif TC", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --shadow-sm: 0 2px 6px rgba(30, 26, 22, 0.06);
@@ -36,7 +36,7 @@ html, body {
   padding: 0;
   min-height: 100%;
   background-color: var(--paper);
-  background-image: url("/assets/desk-texture.webp");
+  background-image: url("/assets/desk-texture.webp?v=20261230.2");
   background-size: cover;
   background-attachment: fixed;
   color: var(--ink);

@@ -3,16 +3,18 @@ import {
   extractLineSelection,
   computeWordScore,
   ROUND_DURATION_MS,
-} from './board-gen.js';
-import { CanvasBoard } from './canvas-board.js';
-import { MultiplayerClient } from './multiplayer.js';
-import { sound } from './sound.js';
+} from './board-gen.js?v=20261230.2';
+import { CanvasBoard } from './canvas-board.js?v=20261230.2';
+import { MultiplayerClient } from './multiplayer.js?v=20261230.2';
+import { sound } from './sound.js?v=20261230.2';
+
+const ASSET_VER = '20261230.2';
 
 const AVATAR_PATHS = {
-  owl: '/assets/avatar-owl.webp',
-  quill: '/assets/avatar-quill.webp',
-  watch: '/assets/avatar-watch.webp',
-  loupe: '/assets/avatar-loupe.webp',
+  owl: `/assets/avatar-owl.webp?v=${ASSET_VER}`,
+  quill: `/assets/avatar-quill.webp?v=${ASSET_VER}`,
+  watch: `/assets/avatar-watch.webp?v=${ASSET_VER}`,
+  loupe: `/assets/avatar-loupe.webp?v=${ASSET_VER}`,
 };
 
 // DOM References
@@ -105,20 +107,18 @@ const state = {
   dict: null,
   dictReady: false,
   profile: {
-    name: localStorage.getItem('wl_name') || `Scholar${Math.floor(100 + Math.random() * 899)}`,
+    name: localStorage.getItem('wl_name') || `書齋旅人${Math.floor(100 + Math.random() * 899)}`,
     avatar: localStorage.getItem('wl_avatar') || 'owl',
   },
   soloBest: Number(localStorage.getItem('wl_solo_best') || 0),
   muted: false,
 
-  // Active Mode
   mode: null, // 'solo' | 'multi'
   grid: null,
   board: null,
   timerRaf: null,
   lastTickSec: -1,
 
-  // Solo State
   solo: {
     startAt: 0,
     endAt: 0,
@@ -131,7 +131,6 @@ const state = {
     diagonalCount: 0,
   },
 
-  // Multiplayer State
   mp: null,
   room: null,
   serverClockOffset: 0,
@@ -159,10 +158,9 @@ function toast(msg, kind = 'info') {
   }, 2400);
 }
 
-// Load front-coded English dictionary (165k words)
 async function loadDictionary() {
   try {
-    const res = await fetch('/data/dict-fc.txt');
+    const res = await fetch(`/data/dict-fc.txt?v=${ASSET_VER}`);
     if (!res.ok) throw new Error('Dictionary fetch failed');
     const text = await res.text();
     const set = new Set();
@@ -178,14 +176,13 @@ async function loadDictionary() {
     }
     state.dict = set;
     state.dictReady = true;
-    els.dictStatusVal.textContent = `${Math.floor(set.size / 1000)}K+ WORDS`;
-  } catch (err) {
-    els.dictStatusVal.textContent = 'OFFLINE';
-    toast('Failed to load English dictionary. Please refresh.', 'error');
+    els.dictStatusVal.textContent = `${Math.floor(set.size / 1000)}K+ 詞`;
+  } catch {
+    els.dictStatusVal.textContent = '載入失敗';
+    toast('英文詞典載入失敗，請重新整理頁面。', 'error');
   }
 }
 
-// Initialize Canvas Board once
 function ensureBoard() {
   if (state.board) return state.board;
   state.board = new CanvasBoard(els.gameCanvas, els.minimapCanvas, {
@@ -196,8 +193,8 @@ function ensureBoard() {
       }
       els.selectionPill.classList.remove('hidden');
       els.selectionWord.textContent = word;
-      const parts = [`${len} LTR`];
-      if (isDiag) parts.push('DIAGONAL +25%');
+      const parts = [`${len} 字母`];
+      if (isDiag) parts.push('斜線 +25%');
       els.selectionMeta.textContent = parts.join(' · ');
     },
     onCommitSelection: (sel) => {
@@ -217,11 +214,11 @@ function ensureBoard() {
 }
 
 // ==========================================
-// SOLO 60-SECOND SPRINT
+// 單人 60 秒衝刺
 // ==========================================
 function startSoloGame() {
   if (!state.dictReady) {
-    toast('Dictionary is still loading, please wait a moment.');
+    toast('英文詞典仍在載入中，請稍候片刻。');
     return;
   }
   stopTimerLoop();
@@ -243,12 +240,12 @@ function startSoloGame() {
     diagonalCount: 0,
   };
 
-  els.hudModeLabel.textContent = 'SOLO 60S SPRINT';
-  els.hudRoomSub.textContent = `SEED #${seed.toString(16).toUpperCase().slice(0, 6)}`;
+  els.hudModeLabel.textContent = '單人 60 秒衝刺';
+  els.hudRoomSub.textContent = `盤面編號 #${seed.toString(16).toUpperCase().slice(0, 6)}`;
   els.hudScore.textContent = '0';
   els.hudWords.textContent = '0';
   els.sidebarStandingsWrap.classList.add('hidden');
-  els.sidebarLedgerTitle.textContent = 'CLAIMED WORDS';
+  els.sidebarLedgerTitle.textContent = '已找到詞彙';
   els.wordLedger.innerHTML = '';
   els.countdownOverlay.classList.add('hidden');
 
@@ -269,20 +266,20 @@ function handleSoloCommit(raw) {
   if (!sel) {
     if (raw.word && raw.word.length < 3) {
       sound.reject();
-      toast('Words must be at least 3 letters.', 'error');
+      toast('單字長度至少需要 3 個字母。', 'error');
     }
     return;
   }
 
   if (!state.dict.has(sel.word)) {
     sound.reject();
-    toast(`"${sel.word}" is not in the English dictionary.`, 'error');
+    toast(`「${sel.word}」不在標準英文詞典中。`, 'error');
     return;
   }
 
   if (state.solo.claimedSpans.has(sel.spanKey)) {
     sound.reject();
-    toast(`"${sel.word}" at this position was already claimed.`, 'error');
+    toast(`此位置的「${sel.word}」已經計分過。`, 'error');
     return;
   }
 
@@ -333,12 +330,12 @@ function finishSoloGame() {
   if (isNewBest) {
     state.soloBest = state.solo.score;
     localStorage.setItem('wl_solo_best', String(state.soloBest));
-    els.soloBestScore.textContent = `${state.soloBest} PTS`;
+    els.soloBestScore.textContent = `${state.soloBest} 分`;
   }
 
-  els.resultsKicker.textContent = isNewBest ? 'NEW PERSONAL RECORD' : 'SOLO SPRINT CONCLUDED';
-  els.resultsHeadline.textContent = `${state.solo.score} Points`;
-  els.resultsSubtitle.textContent = `You uncovered ${state.solo.words.length} English words across the 64×64 matrix in 60 seconds.`;
+  els.resultsKicker.textContent = isNewBest ? '刷新個人最高紀錄' : '單人衝刺結算';
+  els.resultsHeadline.textContent = `${state.solo.score} 分`;
+  els.resultsSubtitle.textContent = `你在 60 秒內於 64×64 字母盤面中找到了 ${state.solo.words.length} 個有效英文詞彙。`;
   els.resScore.textContent = String(state.solo.score);
   els.resWords.textContent = String(state.solo.words.length);
   els.resLongest.textContent = state.solo.longestWord || '—';
@@ -346,14 +343,14 @@ function finishSoloGame() {
   els.resultsPodiumWrap.classList.add('hidden');
   els.btnBackLobby.classList.add('hidden');
   els.btnPlayAgain.classList.remove('hidden');
-  els.btnPlayAgain.textContent = 'Play New 64×64 Board';
+  els.btnPlayAgain.textContent = '再開一盤 64×64';
 
   renderResultWordChips(state.solo.words);
   els.modalResults.classList.remove('hidden');
 }
 
 // ==========================================
-// MULTIPLAYER SALON & REAL-TIME SYNC
+// 多人即時對戰沙龍
 // ==========================================
 function initMultiplayer() {
   state.mp = new MultiplayerClient({
@@ -361,7 +358,7 @@ function initMultiplayer() {
     onClose: () => {
       if (state.mode === 'multi') {
         stopTimerLoop();
-        toast('Disconnected from multiplayer salon.', 'error');
+        toast('已與多人對戰房間斷開連線。', 'error');
         state.mode = null;
         state.room = null;
         els.modalResults.classList.add('hidden');
@@ -382,7 +379,7 @@ async function createAndJoinRoom() {
       ruleMode: els.createRuleMode.value,
     });
   } catch {
-    toast('Could not open a new salon room.', 'error');
+    toast('無法建立新房間，請稍後再試。', 'error');
   }
 }
 
@@ -390,7 +387,7 @@ function connectToRoom(code, opts = {}) {
   saveProfile();
   const cleanCode = String(code || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
   if (cleanCode.length < 4) {
-    toast('Please enter a valid room code.', 'error');
+    toast('請輸入有效的房間代碼。', 'error');
     return;
   }
   state.mode = 'multi';
@@ -409,7 +406,7 @@ function connectToRoom(code, opts = {}) {
 
 function handleServerMessage(msg) {
   if (msg.type === 'error') {
-    toast(msg.message || 'Room error.', 'error');
+    toast(msg.message || '房間發生錯誤。', 'error');
     return;
   }
 
@@ -451,12 +448,12 @@ function handleServerMessage(msg) {
     if (!msg.ok) {
       sound.reject();
       const map = {
-        not_in_dict: `"${msg.word || ''}" is not in the English dictionary.`,
-        already_claimed: `"${msg.word || ''}" was already claimed by another scholar.`,
-        already_found: `You already found "${msg.word || ''}" here.`,
-        invalid_line: 'Select a straight line of 3 to 14 letters.',
+        not_in_dict: `「${msg.word || ''}」不在標準英文詞典中。`,
+        already_claimed: `「${msg.word || ''}」已被其他玩家搶先佔領。`,
+        already_found: `你已經計分過此位置的「${msg.word || ''}」。`,
+        invalid_line: '請沿橫、豎或斜線選取 3 至 14 個字母。',
       };
-      toast(map[msg.reason] || 'Invalid selection.', 'error');
+      toast(map[msg.reason] || '無效選取。', 'error');
     } else if (msg.claim) {
       sound.success(msg.claim.word.length, msg.claim.streak || 1);
     }
@@ -536,10 +533,10 @@ function applyRoomSnapshot(snap) {
     }
 
     els.hudModeLabel.textContent =
-      snap.ruleMode === 'territory' ? 'TERRITORY RACE' : 'PARALLEL SPRINT';
-    els.hudRoomSub.textContent = `SALON ${snap.roomCode}`;
+      snap.ruleMode === 'territory' ? '搶詞爭奪' : '同盤競速';
+    els.hudRoomSub.textContent = `房號 ${snap.roomCode}`;
     els.sidebarStandingsWrap.classList.remove('hidden');
-    els.sidebarLedgerTitle.textContent = 'LIVE ACTIVITY LEDGER';
+    els.sidebarLedgerTitle.textContent = '即時尋詞戰報';
 
     renderLiveStandings(snap.players);
     updateMyMultiHud(snap.players);
@@ -572,8 +569,8 @@ function renderLobby(snap, isHost) {
   els.lobbyCodeBadge.textContent = snap.roomCode;
   els.lobbyCodeLarge.textContent = snap.roomCode;
   els.lobbyRuleTag.textContent =
-    snap.ruleMode === 'territory' ? 'TERRITORY RACE' : 'PARALLEL SPRINT';
-  els.lobbyVisTag.textContent = snap.isPublic ? 'PUBLIC' : 'PRIVATE';
+    snap.ruleMode === 'territory' ? '搶詞爭奪' : '同盤競速';
+  els.lobbyVisTag.textContent = snap.isPublic ? '公開房間' : '私人房間';
   els.lobbyPlayerCount.textContent = String(snap.players.length);
 
   els.hostSettingsPanel.classList.toggle('hidden', !isHost);
@@ -583,26 +580,25 @@ function renderLobby(snap, isHost) {
   }
 
   els.btnHostStart.classList.toggle('hidden', !isHost);
-  els.btnToggleReady.textContent = state.myReady ? 'Cancel Ready' : 'Mark Ready';
+  els.btnToggleReady.textContent = state.myReady ? '取消準備' : '準備就緒';
 
   els.lobbyRoster.innerHTML = '';
   for (const p of snap.players) {
     const row = document.createElement('div');
     row.className = 'roster-item';
-    const roleText = p.id === snap.hostId ? 'HOST' : p.ready ? 'READY' : 'WAITING';
+    const roleText = p.id === snap.hostId ? '房主' : p.ready ? '已準備' : '等候中';
     const tagClass = p.ready || p.id === snap.hostId ? 'roster-tag ready' : 'roster-tag';
     row.innerHTML = `
       <div class="roster-left">
         <img src="${AVATAR_PATHS[p.avatar] || AVATAR_PATHS.owl}" alt="" class="avatar-sm" />
         <span class="ink-swatch" style="background:${p.color}"></span>
-        <span class="roster-name">${escapeHtml(p.name)}${p.id === state.mp.playerId ? ' (You)' : ''}</span>
+        <span class="roster-name">${escapeHtml(p.name)}${p.id === state.mp.playerId ? '（你）' : ''}</span>
       </div>
       <span class="${tagClass}">${roleText}</span>
     `;
     els.lobbyRoster.appendChild(row);
   }
 
-  // Update URL query param cleanly so user can share directly
   const url = new URL(location.href);
   if (url.searchParams.get('room') !== snap.roomCode) {
     url.searchParams.set('room', snap.roomCode);
@@ -613,7 +609,7 @@ function renderLobby(snap, isHost) {
 function appendLobbyChat(evt) {
   const div = document.createElement('div');
   div.className = 'chat-msg';
-  div.innerHTML = `<strong style="color:${evt.color}">${escapeHtml(evt.name)}:</strong><span>${escapeHtml(evt.text)}</span>`;
+  div.innerHTML = `<strong style="color:${evt.color}">${escapeHtml(evt.name)}：</strong><span>${escapeHtml(evt.text)}</span>`;
   els.lobbyChatLog.appendChild(div);
   els.lobbyChatLog.scrollTop = els.lobbyChatLog.scrollHeight;
 }
@@ -624,7 +620,7 @@ function handleMultiCommit(raw) {
   if (!sel) {
     if (raw.word && raw.word.length < 3) {
       sound.reject();
-      toast('Words must be at least 3 letters.', 'error');
+      toast('單字長度至少需要 3 個字母。', 'error');
     }
     return;
   }
@@ -666,14 +662,14 @@ function showMultiResults(snap, isHost) {
   const me = snap.players.find((p) => p.id === myId) || snap.players[0];
   const winner = snap.players[0];
 
-  els.resultsKicker.textContent = `SALON ${snap.roomCode} · FINAL LEDGER`;
+  els.resultsKicker.textContent = `房間 ${snap.roomCode} · 最終結算`;
   els.resultsHeadline.textContent = winner
-    ? `${winner.name} Wins with ${winner.score} Pts`
-    : 'Match Concluded';
+    ? `${winner.name} 獲得冠軍（${winner.score} 分）`
+    : '對局結束';
   els.resultsSubtitle.textContent =
     snap.ruleMode === 'territory'
-      ? 'Territory Race · Every claimed span locked in the victor’s ink.'
-      : 'Parallel Sprint · Pure 60-second lexical speed.';
+      ? '搶詞爭奪模式 · 每一道墨跡都代表率先搶下的詞彙領地。'
+      : '同盤競速模式 · 60 秒純粹詞彙手速比拼。';
 
   els.resScore.textContent = String(me ? me.score : 0);
   els.resWords.textContent = String(me ? me.wordCount : 0);
@@ -691,11 +687,11 @@ function showMultiResults(snap, isHost) {
         <img src="${AVATAR_PATHS[p.avatar] || AVATAR_PATHS.owl}" alt="" class="avatar-sm" />
         <span class="ink-swatch" style="background:${p.color}"></span>
         <div>
-          <div class="roster-name">${escapeHtml(p.name)}${p.id === myId ? ' (You)' : ''}</div>
-          <div class="room-row-meta">${p.wordCount} words · Longest: ${p.longestWord || '—'}</div>
+          <div class="roster-name">${escapeHtml(p.name)}${p.id === myId ? '（你）' : ''}</div>
+          <div class="room-row-meta">找到 ${p.wordCount} 詞 · 最長：${p.longestWord || '—'}</div>
         </div>
       </div>
-      <strong class="standing-score">${p.score} PTS</strong>
+      <strong class="standing-score">${p.score} 分</strong>
     `;
     els.resultsPodium.appendChild(row);
   });
@@ -703,13 +699,13 @@ function showMultiResults(snap, isHost) {
   renderResultWordChips((me && me.words) || []);
 
   els.btnPlayAgain.classList.toggle('hidden', !isHost);
-  els.btnPlayAgain.textContent = 'Start Next Round';
+  els.btnPlayAgain.textContent = '開始下一局';
   els.btnBackLobby.classList.toggle('hidden', !isHost);
   els.modalResults.classList.remove('hidden');
 }
 
 // ==========================================
-// TIMERS & SHARED UI HELPERS
+// 計時器與通用介面輔助
 // ==========================================
 function stopTimerLoop() {
   if (state.timerRaf) {
@@ -779,7 +775,7 @@ function prependLedgerRow(word, points, isDiagonal, color, playerName) {
   row.style.borderLeftColor = color || '#B84A39';
   const tags = [];
   if (playerName) tags.push(escapeHtml(playerName));
-  if (isDiagonal) tags.push('DIAG');
+  if (isDiagonal) tags.push('斜線');
   row.innerHTML = `
     <div>
       <span class="ledger-word">${escapeHtml(word)}</span>
@@ -793,7 +789,7 @@ function prependLedgerRow(word, points, isDiagonal, color, playerName) {
 function renderResultWordChips(words) {
   els.resultsWordChips.innerHTML = '';
   if (!words || !words.length) {
-    els.resultsWordChips.innerHTML = '<span class="room-row-meta">No words claimed this round.</span>';
+    els.resultsWordChips.innerHTML = '<span class="room-row-meta">本局尚未找到有效詞彙。</span>';
     return;
   }
   for (const item of words) {
@@ -811,31 +807,31 @@ async function refreshPublicRooms() {
     els.publicRoomsList.innerHTML = '';
     if (!rooms.length) {
       els.publicRoomsList.innerHTML =
-        '<div class="rooms-empty">No open public salons right now. Open a new table above to invite others.</div>';
+        '<div class="rooms-empty">目前沒有開放中的公開房間，可直接於上方建立新房間邀請好友。</div>';
       return;
     }
     for (const r of rooms) {
       const card = document.createElement('div');
       card.className = 'room-row';
-      const modeName = r.ruleMode === 'territory' ? 'Territory Race' : 'Parallel Sprint';
-      const statusName = r.status === 'lobby' ? 'Open Lobby' : 'In Progress';
+      const modeName = r.ruleMode === 'territory' ? '搶詞爭奪' : '同盤競速';
+      const statusName = r.status === 'lobby' ? '等候加入' : '對戰中';
       card.innerHTML = `
         <div class="room-row-info">
           <span class="room-row-code">${escapeHtml(r.code)}</span>
-          <span class="room-row-meta">Host: ${escapeHtml(r.hostName)} · ${r.playerCount}/${r.maxPlayers} · ${modeName} · ${statusName}</span>
+          <span class="room-row-meta">房主：${escapeHtml(r.hostName)} · ${r.playerCount}/${r.maxPlayers} 人 · ${modeName} · ${statusName}</span>
         </div>
-        <button class="btn btn-secondary btn-sm" data-join-code="${escapeHtml(r.code)}">Join</button>
+        <button class="btn btn-secondary btn-sm" data-join-code="${escapeHtml(r.code)}">加入</button>
       `;
       card.querySelector('button').addEventListener('click', () => connectToRoom(r.code));
       els.publicRoomsList.appendChild(card);
     }
   } catch {
-    els.publicRoomsList.innerHTML = '<div class="rooms-empty">Unable to reach salon directory.</div>';
+    els.publicRoomsList.innerHTML = '<div class="rooms-empty">暫時無法讀取公開房間列表。</div>';
   }
 }
 
 function saveProfile() {
-  const n = els.playerNameInput.value.trim().slice(0, 18) || 'Scholar';
+  const n = els.playerNameInput.value.trim().slice(0, 18) || '書齋旅人';
   state.profile.name = n;
   els.playerNameInput.value = n;
   localStorage.setItem('wl_name', n);
@@ -852,7 +848,7 @@ function toggleMute() {
   sound.setMuted(state.muted);
   els.btnSoundHome.classList.toggle('muted', state.muted);
   els.btnSoundGame.classList.toggle('muted', state.muted);
-  toast(state.muted ? 'Sound muted.' : 'Sound enabled.');
+  toast(state.muted ? '已靜音。' : '已開啟音效。');
 }
 
 function escapeHtml(str) {
@@ -864,14 +860,13 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// EVENT WIRING & BOOTSTRAP
+// 事件綁定與啟動
 // ==========================================
 function bindUI() {
   els.playerNameInput.value = state.profile.name;
   els.homeAvatarPreview.src = AVATAR_PATHS[state.profile.avatar] || AVATAR_PATHS.owl;
-  els.soloBestScore.textContent = `${state.soloBest} PTS`;
+  els.soloBestScore.textContent = `${state.soloBest} 分`;
 
-  // Avatar selection
   els.avatarPicker.querySelectorAll('.avatar-option').forEach((btn) => {
     const key = btn.dataset.avatar;
     btn.classList.toggle('selected', key === state.profile.avatar);
@@ -889,7 +884,6 @@ function bindUI() {
   els.btnSoundHome.addEventListener('click', toggleMute);
   els.btnSoundGame.addEventListener('click', toggleMute);
 
-  // Home actions
   els.btnStartSolo.addEventListener('click', () => {
     saveProfile();
     startSoloGame();
@@ -901,15 +895,14 @@ function bindUI() {
   });
   els.btnRefreshRooms.addEventListener('click', refreshPublicRooms);
 
-  // Lobby actions
   els.btnCopyInvite.addEventListener('click', async () => {
     if (!state.room) return;
     const link = `${location.origin}/?room=${state.room.roomCode}`;
     try {
       await navigator.clipboard.writeText(link);
-      toast('Invite link copied to clipboard.', 'success');
+      toast('邀請連結已複製到剪貼簿。', 'success');
     } catch {
-      toast(`Share code: ${state.room.roomCode}`);
+      toast(`請分享房號：${state.room.roomCode}`);
     }
   });
 
@@ -948,7 +941,6 @@ function bindUI() {
     els.lobbyChatInput.value = '';
   });
 
-  // Arena controls
   els.toolSelect.addEventListener('click', () => {
     if (state.board) state.board.setToolMode('select');
     syncToolButtons('select');
@@ -978,7 +970,6 @@ function bindUI() {
     refreshPublicRooms();
   });
 
-  // Results modal actions
   els.btnPlayAgain.addEventListener('click', () => {
     if (state.mode === 'solo') {
       startSoloGame();
@@ -998,13 +989,12 @@ function bindUI() {
   });
 }
 
-// Boot
+// 啟動
 initMultiplayer();
 bindUI();
 loadDictionary();
 refreshPublicRooms();
 
-// Auto-join room from invite URL (?room=XXXXXX)
 const initialParams = new URLSearchParams(location.search);
 const inviteRoom = initialParams.get('room');
 if (inviteRoom && inviteRoom.trim().length >= 4) {
